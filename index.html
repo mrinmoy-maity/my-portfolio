@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mrinmoy Maity — Portfolio</title>
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #0b1a2e;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+            padding: 2.5rem 2.5rem 3rem;
+        }
+
+        /* ── Header / Nav ── */
+        .site-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #eef2f6;
+            margin-bottom: 2rem;
+        }
+
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1a2e;
+        }
+
+        .site-title a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3b4a5e;
+            font-size: 1rem;
+            transition: color 0.2s;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav a:hover {
+            color: #0b1a2e;
+            border-bottom-color: #0b1a2e;
+        }
+
+        .nav a.active {
+            color: #0b1a2e;
+            border-bottom-color: #0b1a2e;
+        }
+
+        /* ── Pages ── */
+        .page {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Home Page ── */
+        .hero {
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1a2e;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: #4b5e77;
+            font-weight: 400;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        .grid-card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border: 1px solid #eef2f6;
+        }
+
+        .grid-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #0b1a2e;
+            letter-spacing: -0.01em;
+        }
+
+        .grid-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .grid-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e6eaef;
+            font-size: 0.95rem;
+            color: #1f3147;
+        }
+
+        .grid-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .grid-card ul li .badge {
+            display: inline-block;
+            background: #eef2f6;
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #3b4a5e;
+            margin-left: 0.4rem;
+        }
+
+        .grid-card .subtext {
+            font-size: 0.9rem;
+            color: #4b5e77;
+            margin-top: 0.3rem;
+        }
+
+        .grid-card .link-out {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-weight: 500;
+            color: #0b1a2e;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .grid-card .link-out:hover {
+            text-decoration: underline;
+        }
+
+        .courses-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .courses-list span {
+            background: #eef2f6;
+            padding: 0.15rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #1f3147;
+        }
+
+        /* ── Reviews removed as requested ── */
+
+        /* ── Projects Page ── */
+        .projects-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-item {
+            background: #f8fafc;
+            padding: 1.5rem 1.8rem;
+            border-radius: 1rem;
+            border: 1px solid #eef2f6;
+            transition: 0.15s;
+        }
+
+        .project-item:hover {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+        }
+
+        .project-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b1a2e;
+        }
+
+        .project-item p {
+            font-size: 0.95rem;
+            color: #3b4a5e;
+            margin-top: 0.2rem;
+        }
+
+        /* ── Articles Page ── */
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .article-item {
+            background: #f8fafc;
+            padding: 1.2rem 1.8rem;
+            border-radius: 1rem;
+            border: 1px solid #eef2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .article-item .title {
+            font-weight: 600;
+            color: #0b1a2e;
+            font-size: 1rem;
+        }
+
+        .article-item .meta {
+            font-size: 0.85rem;
+            color: #4b5e77;
+        }
+
+        /* ── Contact Page ── */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0b1a2e;
+        }
+
+        .contact-info p {
+            color: #3b4a5e;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: #1f3147;
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-info .detail strong {
+            font-weight: 600;
+            color: #0b1a2e;
+            min-width: 70px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            color: #0b1a2e;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #dce2ea;
+            border-radius: 0.6rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fafcfe;
+            transition: 0.15s;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #0b1a2e;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(11, 26, 46, 0.06);
+        }
+
+        .contact-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #0b1a2e;
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #1f3147;
+            transform: scale(1.01);
+        }
+
+        /* ── Footer ── */
+        .site-footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #eef2f6;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #4b5e77;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 820px) {
+            .container {
+                padding: 1.8rem 1.5rem;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .projects-list {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            .nav {
+                gap: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .container {
+                padding: 1.2rem 1rem;
+                border-radius: 1rem;
+            }
+            .nav {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .nav a {
+                font-size: 0.9rem;
+            }
+            .grid-card {
+                padding: 1.2rem;
+            }
+            .article-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ═══ HEADER & NAV ═══ -->
+        <header class="site-header">
+            <div class="site-title"><a href="#" data-page="home">Mrinmoy Maity</a></div>
+            <nav class="nav" id="mainNav">
+                <a href="#" data-page="home" class="active">Home</a>
+                <a href="#" data-page="projects">Projects</a>
+                <a href="#" data-page="articles">Articles</a>
+                <a href="#" data-page="contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- ═══ PAGES ═══ -->
+
+        <!-- ─── HOME ─── -->
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <h1>Frontend Developer</h1>
+                <p class="tagline">BCA Graduate (8.2 CGPA) | Frontend Enthusiast</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Projects -->
+                <div class="grid-card">
+                    <h3>Projects</h3>
+                    <ul>
+                        <li>HTML Only Portfolio</li>
+                        <li>Calculator</li>
+                        <li>Quiz App</li>
+                        <li>Countdown Timer</li>
+                    </ul>
+                    <a href="#" data-page="projects" class="link-out">View all →</a>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="grid-card">
+                    <h3>Work Experience</h3>
+                    <ul>
+                        <li>
+                            <strong>roadmap.sh</strong>
+                            <span class="badge">current</span>
+                            <div class="subtext">Solved all the frontend projects</div>
+                        </li>
+                        <li>
+                            <strong>OpenSource Work</strong>
+                            <div class="subtext">Contributed to 50+ projects · 200 GitHub Stars</div>
+                            <a href="https://github.com/mrinmoy_maity" target="_blank" rel="noopener noreferrer" class="link-out">Visit my GitHub Profile →</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div class="grid-card">
+                    <h3>Education</h3>
+                    <ul>
+                        <li>
+                            <strong>BCA Graduate with 8.2 CGPA</strong>
+                            <div class="subtext">Won several coding competitions · Organized tech sessions</div>
+                        </li>
+                        <li>
+                            <strong>Courses I took:</strong>
+                            <div class="courses-list">
+                                <span>OOP</span>
+                                <span>DSA</span>
+                                <span>Web Engineering</span>
+                                <span>AI</span>
+                                <span>HCI</span>
+                                <span>Computer Graphics</span>
+                                <span>DBMS</span>
+                                <span>Distributed DB</span>
+                                <span>Discrete Math</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Teacher Reviews: REMOVED as requested -->
+
+        </section>
+
+        <!-- ─── PROJECTS ─── -->
+        <section class="page" id="page-projects">
+            <h2 style="font-size:1.8rem; font-weight:700; margin-bottom:0.25rem;">Projects</h2>
+            <p style="color:#4b5e77; margin-bottom:1.2rem;">A selection of frontend work I've built.</p>
+
+            <div class="projects-list">
+                <div class="project-item">
+                    <h3>HTML Only Portfolio</h3>
+                    <p>Minimal portfolio built with semantic HTML — no styles, just structure.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Calculator</h3>
+                    <p>Interactive calculator with clean UI and keyboard support.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Quiz App</h3>
+                    <p>Dynamic quiz with multiple-choice questions and score tracking.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Countdown Timer</h3>
+                    <p>Customizable countdown with start, pause, and reset controls.</p>
+                </div>
+                <div class="project-item">
+                    <h3>OpenSource Contributions</h3>
+                    <p>50+ contributions to open-source projects · 200 GitHub Stars.</p>
+                </div>
+                <div class="project-item">
+                    <h3>roadmap.sh Projects</h3>
+                    <p>Solved all frontend projects on roadmap.sh — from beginner to advanced.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── ARTICLES ─── -->
+        <section class="page" id="page-articles">
+            <h2 style="font-size:1.8rem; font-weight:700; margin-bottom:0.25rem;">Articles</h2>
+            <p style="color:#4b5e77; margin-bottom:1.2rem;">Thoughts, tutorials, and notes on web development.</p>
+
+            <div class="articles-list">
+                <div class="article-item">
+                    <span class="title">Semantic HTML: Why It Matters</span>
+                    <span class="meta">Feb 2026 · 6 min read</span>
+                </div>
+                <div class="article-item">
+                    <span class="title">CSS Grid vs. Flexbox — When to Use Each</span>
+                    <span class="meta">Jan 2026 · 8 min read</span>
+                </div>
+                <div class="article-item">
+                    <span class="title">Building a Design System from Scratch</span>
+                    <span class="meta">Dec 2025 · 10 min read</span>
+                </div>
+                <div class="article-item">
+                    <span class="title">Accessibility First: A Developer's Guide</span>
+                    <span class="meta">Nov 2025 · 7 min read</span>
+                </div>
+                <div class="article-item">
+                    <span class="title">JavaScript Closures Explained Simply</span>
+                    <span class="meta">Oct 2025 · 5 min read</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── CONTACT ─── -->
+        <section class="page" id="page-contact">
+            <h2 style="font-size:1.8rem; font-weight:700; margin-bottom:0.25rem;">Contact</h2>
+            <p style="color:#4b5e77; margin-bottom:1.2rem;">Have a question or want to work together? Reach out.</p>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in touch</h3>
+                    <p>I'm always open to new opportunities, collaborations, or just a friendly chat.</p>
+                    <div class="detail"><strong>Email</strong> mrinmoymaity893@gmail.com</div>
+                    <div class="detail"><strong>GitHub</strong> github.com/mrinmoy_maity</div>
+                    <div class="detail"><strong>Location</strong> West Bengal, India</div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Jane Smith" required />
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="jane@example.com" required />
+
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell me about your project…" required></textarea>
+
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ═══ FOOTER ═══ -->
+        <footer class="site-footer">
+            &copy; 2026 Mrinmoy Maity · Built with HTML &amp; CSS
+        </footer>
+
+    </div>
+
+    <!-- ═══ JAVASCRIPT — PAGE ROUTING ═══ -->
+    <script>
+        (function() {
+            const navLinks = document.querySelectorAll('#mainNav a');
+            const pages = {
+                home: document.getElementById('page-home'),
+                projects: document.getElementById('page-projects'),
+                articles: document.getElementById('page-articles'),
+                contact: document.getElementById('page-contact'),
+            };
+
+            // Also catch any .link-out that points to a page (e.g. "View all →")
+            const internalLinks = document.querySelectorAll('[data-page]');
+
+            function showPage(pageId) {
+                // Hide all pages
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+
+                // Show target
+                const target = pages[pageId];
+                if (target) target.classList.add('active');
+
+                // Update nav active class
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.page === pageId);
+                });
+
+                // Update URL hash (without jumping)
+                if (history.pushState) {
+                    history.pushState(null, '', '#' + pageId);
+                }
+            }
+
+            function handleNavClick(e) {
+                const link = e.currentTarget;
+                const page = link.dataset.page;
+                if (page && pages[page]) {
+                    e.preventDefault();
+                    showPage(page);
+                }
+            }
+
+            // Nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', handleNavClick);
+            });
+
+            // Any other [data-page] links (like "View all →")
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const page = this.dataset.page;
+                    if (page && pages[page]) {
+                        e.preventDefault();
+                        showPage(page);
+                    }
+                });
+            });
+
+            // Restore from URL hash on load
+            const hash = window.location.hash.replace('#', '');
+            if (hash && pages[hash]) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+
+            // Handle back/forward buttons
+            window.addEventListener('popstate', function() {
+                const h = window.location.hash.replace('#', '');
+                if (h && pages[h]) {
+                    showPage(h);
+                } else {
+                    showPage('home');
+                }
+            });
+
+            // Contact form submission (simple alert)
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! I\'ll get back to you soon.');
+                    form.reset();
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>
